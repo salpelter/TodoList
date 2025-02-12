@@ -18,6 +18,8 @@ public class TodoItemEntity
     // nullable
     public DateTime? DueDate { get; set; }
 
+    // add tags and comments
+
     [Required]
     public DTOs.TaskStatus Status { get; set; }
 

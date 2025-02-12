@@ -1,0 +1,36 @@
+@model ICollection<TodoListViewModel>;
+
+@{
+    ViewData["Title"] = "Your todo lists - TodoListApp";
+}
+
+<main role="main">
+    <h1 class="display-3 m-3 text-start">Your todo lists</h1>
+
+    @if (Model is not null)
+    {
+        <div class="d-flex m-3 gap-3">
+        @foreach (var item in Model)
+        {
+            <!-- to-do list cards -->
+            <div>
+                <div class="card">
+                    <div class="card-body">
+                        <h3 class="card-title">@item.Title</h3>
+                        <span class="card-subtitle">@item.Description</span>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-primary">Open</button>
+                        <button class="btn btn-secondary">Edit</button>
+                        <button class="btn btn-danger">Delete</button>
+                    </div>
+                </div>
+            </div>
+        }
+        </div>
+    }
+    else
+    {
+        <p class="fs-3 m-3">No todo lists.</p>
+    }
+</main>

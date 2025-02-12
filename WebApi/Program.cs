@@ -7,7 +7,7 @@ using WebApi.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// TODO: move all Identity realted stuff to MVC?
+// TODO: move all Identity related stuff to MVC
 builder.Services.AddDbContext<UserDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("UserDB")));
 

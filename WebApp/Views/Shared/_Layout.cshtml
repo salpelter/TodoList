@@ -1,26 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - WebApp</title>
+    <title>@ViewData["Title"]</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/WebApp.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
-<body>
-    <header>
 
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
+<body class="d-flex min-vh-100 m-0 p-0 flex-column">
+
+    <div>
+        <!-- top navbar -->
+        <nav class="navbar bg-dark d-flex justify-content-between">
+
+            <!-- offcanvas menu button -->
+            <button class="ms-3 btn btn-outline-secondary" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar">
+                <i class="fa-solid fa-bars fa-lg text-white"></i>
+            </button>
+
+            <!-- title -->
+            <span class="text-white fs-2">TodoListApp</span>
+
+            <!-- invisible button for spacing purposes -->
+            <button class="navbar-toggler btn me-3 invisible" type="button" data-bs-toggle="offcanvas"
+                data-bs-target="#sidebar">
+                <i class="fa-solid fa-bars text-white"></i>
+            </button>
+        </nav>
     </div>
 
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <!-- sidebar offcanvas component -->
+    <!-- TODO: should i replace this with a partial view? -->
+    <div class="offcanvas offcanvas-start bg-dark" id="sidebar" tabindex="-1">
+        @await Component.InvokeAsync("Sidebar")
+        @* beware of accidental extra semicolons in razor code blocks *@
+    </div>
+
+    <!-- main content -->
+    @RenderBody()
+
+    <script src=" ~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
+
 </html>
