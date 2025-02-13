@@ -1,5 +1,7 @@
+using DAL.DataModels;
 using Microsoft.AspNetCore.Mvc;
 using WebApp.Services;
+using WebApp.ViewModels;
 
 namespace WebApp.Controllers;
 
@@ -16,25 +18,37 @@ public class TodoListController : Controller
     [HttpGet]
     public async Task<IActionResult> Index()
     {
-        var responseModel = await todoListApiService.GetAllTodoListsAsync();
+        var viewModel = await this.todoListApiService.GetAllTodoListsAsync();
 
-        return View(responseModel);
+        return this.View(viewModel);
     }
 
     [HttpGet]
     [Route("create")]
     public async Task<IActionResult> Create()
     {
-        return View();
+        return this.View();
     }
 
-    /*
     [HttpPost]
     [Route("create")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create()
+    public async Task<IActionResult> Create(TodoListCreateDto createDto)
     {
+        if (!ModelState.IsValid)
+        {
+            return View(TodoListViewModel.ToViewModel(createDto));
+        }
 
+        var viewModel = await this.todoListApiService.AddTodoListAsync(createDto);
+
+        if (viewModel is not null)
+        {
+            TempData["SuccessMessage"] = "Todo list created successfully.";
+            return this.RedirectToAction("Index");
+        }
+
+        ModelState.AddModelError(string.Empty, "Failed to create a todo list.");
+        return this.View(createDto);
     }
-    */
 }

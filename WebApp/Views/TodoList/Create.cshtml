@@ -1,16 +1,21 @@
-<main role="main">
-    <partial name="_PageTitle" model=@("Create a new todo list") />
+@model TodoListViewModel
 
-    <div class="row ms-3">
-        <div class="col-4">
-            <form> <!-- TODO -->
+<main role="main" class="container-fluid">
+    <h1 class="display-3 m-3 text-start">Create a new todo list</h1>
+
+    <div class="row">
+        <div class="col-4 ms-3">
+            <form asp-action="Create" asp-controller="TodoList" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div> <!-- TODO: is this necessary in my case? -->
+
                 <div class="form-floating mb-3">
-                    <input id="name" class="form-control" placeholder="Name" />
-                    <label for="name">Name</label>
+                    <input id="name" asp-for=@Model.Title class="form-control" placeholder="Name" />
+                    <label asp-for=@Model.Title class="control-label">Name</label>
+                    <span asp-validation-for="@Model.Title" class="text-danger"></span>
                 </div>
                 <div class="form-floating mb-3">
-                    <input id="description" class="form-control" placeholder="Description" />
-                    <label for="description">Description</label>
+                    <input id="description" asp-for=@Model.Description class="form-control" placeholder="Description" />
+                    <label asp-for=@Model.Description>Description</label>
                 </div>
                 <div>
                     <button type="submit" class="btn btn-primary">Create</button>
@@ -19,3 +24,8 @@
         </div>
     </div>
 </main>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}
