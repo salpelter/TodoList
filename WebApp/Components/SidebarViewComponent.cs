@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace WebApp.Components;
 
-// TODO: this is not supposed to be a viewcomponent
+// TODO: likely needs to be replaced with a partial view
 public class SidebarViewComponent : ViewComponent
 {
     public async Task<IViewComponentResult> InvokeAsync()

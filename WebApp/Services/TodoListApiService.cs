@@ -1,7 +1,4 @@
-using System.Net.Http.Json;
-using System.Text;
 using System.Text.Json;
-using System.Text.Json.Serialization;
 using DAL.DataModels;
 using WebApp.ViewModels;
 
@@ -9,9 +6,14 @@ namespace WebApp.Services;
 
 public class TodoListApiService : ITodoListApiService
 {
-    private HttpClient httpClient;
+    private readonly HttpClient httpClient;
 
-    private string baseUrl;
+    private readonly string baseUrl;
+
+    private readonly JsonSerializerOptions jsonSerializerOptions = new JsonSerializerOptions()
+    {
+        PropertyNameCaseInsensitive = true,
+    };
 
     public TodoListApiService(HttpClient httpClient)
     {
@@ -27,10 +29,7 @@ public class TodoListApiService : ITodoListApiService
         if (response.IsSuccessStatusCode)
         {
             var content = await response.Content.ReadAsStringAsync();
-            var todoLists = JsonSerializer.Deserialize<ICollection<TodoListGetDto>>(content, new JsonSerializerOptions
-            {
-                PropertyNameCaseInsensitive = true,
-            });
+            var todoLists = JsonSerializer.Deserialize<ICollection<TodoListGetDto>>(content, this.jsonSerializerOptions);
 
             if (todoLists is null)
             {
@@ -64,7 +63,7 @@ public class TodoListApiService : ITodoListApiService
         // variant 2
 
         using JsonContent content = JsonContent.Create(todoListDto);
-        var response = await httpClient.PostAsync(uri, content);
+        var response = await this.httpClient.PostAsync(uri, content);
 
         // even better
         // var response = await this.httpClient.PostAsJsonAsync(uri, todoListDto);
@@ -72,10 +71,7 @@ public class TodoListApiService : ITodoListApiService
         if (response.IsSuccessStatusCode)
         {
             var responseContent = await response.Content.ReadAsStringAsync();
-            var todoListViewModel = JsonSerializer.Deserialize<TodoListViewModel>(responseContent, new JsonSerializerOptions
-            {
-                PropertyNameCaseInsensitive = true,
-            });
+            var todoListViewModel = JsonSerializer.Deserialize<TodoListViewModel>(responseContent, this.jsonSerializerOptions);
 
             return todoListViewModel ?? new TodoListViewModel();
         }

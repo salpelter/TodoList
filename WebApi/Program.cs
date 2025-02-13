@@ -6,7 +6,7 @@ using WebApi.Services;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<TodoListDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("TodoListDB")));
+    options.UseSqlServer(builder.Configuration.GetConnectionString("TodoListDB") ?? throw new InvalidOperationException("Connection string not found.")));
 
 builder.Services.AddScoped<ITodoListDbRepository, TodoListDbRepository>();
 builder.Services.AddScoped<ITodoListDbService, TodoListDbService>();

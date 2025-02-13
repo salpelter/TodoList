@@ -3,7 +3,6 @@ using DAL.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace WebApi.Repositories;
-#pragma warning disable S125 // Sections of code should not be commented out
 
 // no logic or validation here, just interaction with the db
 public class TodoListDbRepository : ITodoListDbRepository
@@ -87,4 +86,3 @@ public class TodoListDbRepository : ITodoListDbRepository
         return true;
     }
 }
-#pragma warning restore S125 // Sections of code should not be commented out

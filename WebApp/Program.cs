@@ -7,7 +7,7 @@ using WebApp.Services;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<UserDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("UserDB")));
+    options.UseSqlServer(builder.Configuration.GetConnectionString("UserDB") ?? throw new InvalidOperationException("Connection string not found.")));
 
 // 1: custom user class that inherits from IdentityUser, where you can add additional properties
 // 2: IdentityRole is the default class used to represent roles such as "admin," "user," or "manager" within the application
@@ -21,9 +21,10 @@ var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
-    app.UseHsts();
+    // TODO: add an exception page
+    _ = app.UseExceptionHandler("/Home/Error");
+    // The default HSTS value is 30 days.
+    _ = app.UseHsts();
 }
 
 app.UseHttpsRedirection();
