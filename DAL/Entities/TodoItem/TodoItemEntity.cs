@@ -7,18 +7,18 @@ public class TodoItemEntity
 {
     public int Id { get; set; }
 
-    [Required]
+    [Required(ErrorMessage = "Title is required.")]
     public string? Title { get; set; }
 
     public string? Description { get; set; }
 
-    [Required]
+    [Required(ErrorMessage = "Creation date is required.")]
     public DateTime CreatedDate { get; set; }
 
     // makes sense to be nullable
     public DateTime? DueDate { get; set; }
 
-    [Required]
+    [Required(ErrorMessage = "Status is required.")]
     public TaskStatus Status { get; set; }
 
     [Required]

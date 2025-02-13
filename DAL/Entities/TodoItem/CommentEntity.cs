@@ -7,7 +7,7 @@ public class CommentEntity
 {
     public int Id { get; set; }
 
-    [Required]
+    [Required(ErrorMessage = "Comment cannot be empty.")]
     public string? Comment { get; set; }
 
     [Required]

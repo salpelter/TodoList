@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
@@ -30,7 +30,7 @@ namespace Models.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "UserEntity",
+                name: "Users",
                 columns: table => new
                 {
                     Id = table.Column<string>(type: "nvarchar(450)", nullable: false),
@@ -52,11 +52,11 @@ namespace Models.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_UserEntity", x => x.Id);
+                    table.PrimaryKey("PK_Users", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
-                name: "TagEntityTodoItemEntity",
+                name: "TagsTodoItems",
                 columns: table => new
                 {
                     TagId = table.Column<int>(type: "int", nullable: false),
@@ -64,15 +64,15 @@ namespace Models.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_TagEntityTodoItemEntity", x => new { x.TagId, x.TasksId });
+                    table.PrimaryKey("PK_TagsTodoItems", x => new { x.TagId, x.TasksId });
                     table.ForeignKey(
-                        name: "FK_TagEntityTodoItemEntity_Tags_TagId",
+                        name: "FK_TagsTodoItems_Tags_TagId",
                         column: x => x.TagId,
                         principalTable: "Tags",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_TagEntityTodoItemEntity_TodoItems_TasksId",
+                        name: "FK_TagsTodoItems_TodoItems_TasksId",
                         column: x => x.TasksId,
                         principalTable: "TodoItems",
                         principalColumn: "Id",
@@ -99,9 +99,9 @@ namespace Models.Migrations
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_Comments_UserEntity_UserId",
+                        name: "FK_Comments_Users_UserId",
                         column: x => x.UserId,
-                        principalTable: "UserEntity",
+                        principalTable: "Users",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -117,8 +117,8 @@ namespace Models.Migrations
                 column: "UserId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_TagEntityTodoItemEntity_TasksId",
-                table: "TagEntityTodoItemEntity",
+                name: "IX_TagsTodoItems_TasksId",
+                table: "TagsTodoItems",
                 column: "TasksId");
         }
 
@@ -128,10 +128,10 @@ namespace Models.Migrations
                 name: "Comments");
 
             migrationBuilder.DropTable(
-                name: "TagEntityTodoItemEntity");
+                name: "TagsTodoItems");
 
             migrationBuilder.DropTable(
-                name: "UserEntity");
+                name: "Users");
 
             migrationBuilder.DropTable(
                 name: "Tags");

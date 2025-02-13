@@ -7,7 +7,7 @@ public class TagEntity
 {
     public int Id { get; set; }
 
-    [Required]
+    [Required(ErrorMessage = "Tag name is required.")]
     public string? Name { get; set; }
 
     // navigation property
