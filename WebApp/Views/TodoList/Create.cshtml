@@ -1,0 +1,21 @@
+<main role="main">
+    <partial name="_PageTitle" model=@("Create a new todo list") />
+
+    <div class="row ms-3">
+        <div class="col-4">
+            <form> <!-- TODO -->
+                <div class="form-floating mb-3">
+                    <input id="name" class="form-control" placeholder="Name" />
+                    <label for="name">Name</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input id="description" class="form-control" placeholder="Description" />
+                    <label for="description">Description</label>
+                </div>
+                <div>
+                    <button type="submit" class="btn btn-primary">Create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>

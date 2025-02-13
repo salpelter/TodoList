@@ -1,8 +1,8 @@
+using DAL.Entities;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using Models.DTOs;
 
-namespace Models.Data;
+namespace DAL.Context;
 
 public class UserDbContext : IdentityDbContext
 {
@@ -11,5 +11,5 @@ public class UserDbContext : IdentityDbContext
     {
     }
 
-    public DbSet<User> RegisteredUsers => this.Set<User>();
+    public DbSet<UserEntity> RegisteredUsers => this.Set<UserEntity>();
 }

@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Models.Entities;
+namespace DAL.Entities.TodoItem;
 
 public class TodoItemEntity
 {
@@ -15,17 +15,23 @@ public class TodoItemEntity
     [Required]
     public DateTime CreatedDate { get; set; }
 
-    // nullable
+    // makes sense to be nullable
     public DateTime? DueDate { get; set; }
 
-    // add tags and comments
+    [Required]
+    public TaskStatus Status { get; set; }
 
     [Required]
-    public DTOs.TaskStatus Status { get; set; }
-
-    [ForeignKey("TodoList")] // Refers to the navigation property name here
+    [ForeignKey("TodoList")] // refers to the navigation property name below
     public int TodoListId { get; set; }
 
-    // Navigation property back to the TodoListEntity
+    [ForeignKey("Tag")]
+    public int TagId { get; set; }
+
+    // navigation properties
     public TodoListEntity? TodoList { get; set; }
+
+    public ICollection<TagEntity>? Tag { get; }
+
+    public ICollection<CommentEntity>? Comments { get; }
 }

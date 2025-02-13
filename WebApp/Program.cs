@@ -1,7 +1,18 @@
+using DAL.Context;
+using DAL.Entities;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using WebApp.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddDbContext<UserDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("UserDB")));
+
+// 1: custom user class that inherits from IdentityUser, where you can add additional properties
+// 2: IdentityRole is the default class used to represent roles such as "admin," "user," or "manager" within the application
+builder.Services.AddIdentity<UserEntity, IdentityRole>()
+    .AddEntityFrameworkStores<UserDbContext>(); // configures ASP.NET Identity to use EF to store identity data (like users, roles, and claims)
 builder.Services.AddControllersWithViews();
 
 builder.Services.AddHttpClient<ITodoListApiService, TodoListApiService>();

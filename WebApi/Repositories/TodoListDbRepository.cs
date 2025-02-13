@@ -1,6 +1,6 @@
+using DAL.Context;
+using DAL.Entities;
 using Microsoft.EntityFrameworkCore;
-using Models.Data;
-using Models.Entities;
 
 namespace WebApi.Repositories;
 #pragma warning disable S125 // Sections of code should not be commented out

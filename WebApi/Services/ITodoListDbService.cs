@@ -1,17 +1,17 @@
-using WebApi.DTOs;
+using DAL.DataModels;
 
 namespace WebApi.Services;
 
 public interface ITodoListDbService
 {
     // CRUD operations
-    Task<ICollection<TodoListDto>> GetAllTodoListsAsync();
+    Task<ICollection<TodoListServiceModel>> GetAllTodoListsAsync();
 
-    Task<TodoListDto?> GetTodoListByIdAsync(int id);
+    Task<TodoListServiceModel?> GetTodoListByIdAsync(int id);
 
-    Task<TodoListDto> AddTodoListAsync(TodoListDto todoListDto);
+    Task<TodoListServiceModel> AddTodoListAsync(TodoListServiceModel todoListDto);
 
-    Task<TodoListDto?> UpdateTodoListAsync(int id, TodoListDto todoListDto);
+    Task<TodoListServiceModel?> UpdateTodoListAsync(int id, TodoListServiceModel todoListDto);
 
     Task<bool> DeleteTodoListAsync(int id);
 }

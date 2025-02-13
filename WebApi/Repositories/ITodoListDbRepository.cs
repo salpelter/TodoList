@@ -1,4 +1,4 @@
-using Models.Entities;
+using DAL.Entities;
 
 namespace WebApi.Repositories;
 

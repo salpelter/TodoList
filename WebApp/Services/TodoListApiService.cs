@@ -1,5 +1,5 @@
 using System.Text.Json;
-using WebApp.Models;
+using WebApp.ViewModels;
 
 namespace WebApp.Services;
 
