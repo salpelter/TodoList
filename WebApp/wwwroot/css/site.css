@@ -16,3 +16,19 @@ html {
 body {
   margin-bottom: 60px;
 }
+
+.fade-out {
+    animation: fadeOut 2s forwards;
+    animation-delay: 0.5s;
+}
+
+@keyframes fadeOut {
+    0% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        visibility: hidden;
+    }
+}

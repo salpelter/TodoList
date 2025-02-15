@@ -5,13 +5,13 @@ namespace WebApp.Services;
 
 public interface ITodoListApiService
 {
-    Task<ICollection<TodoListViewModel>?> GetAllTodoListsAsync();
+    Task<TodoListsViewModel> GetAllTodoListsAsync(int page = 1);
 
-    Task<TodoListViewModel?> GetTodoListByIdAsync(int id);
+    Task<TodoListGetDto> GetTodoListByIdAsync(int id);
 
-    Task<TodoListViewModel> AddTodoListAsync(TodoListCreateDto todoListDto);
+    Task<TodoListCreateDto> AddTodoListAsync(TodoListCreateDto createDto);
 
-    Task<TodoListViewModel?> UpdateTodoListAsync(int id, TodoListUpdateDto todoListDto);
+    Task<TodoListUpdateDto> UpdateTodoListAsync(int id, TodoListUpdateDto updateDto);
 
     Task<bool> DeleteTodoListAsync(int id);
 }

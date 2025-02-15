@@ -1,0 +1,109 @@
+@model TodoListsViewModel;
+
+@{
+    ViewData["PageTitle"] = $"{ViewData["TodoListTitle"]} - TodoListApp";
+}
+
+<main role="main" class="container-fluid">
+    <h1 class="display-3 m-3 text-start">@ViewData["TodoListTitle"]</h1>
+
+    <div class="ms-3">
+        <a class="btn btn-primary" asp-controller="Task" asp-action="Create">
+            Add new task <i class="fa-solid fa-plus"></i>
+        </a>
+
+        @if (TempData["SuccessMessage"] is not null)
+        {
+            <span class="badge rounded-pill bg-success ms-3 fade-out">
+                @TempData["SuccessMessage"]
+            </span>
+
+            TempData.Clear();
+        }
+    </div>
+
+    @if (Model.TodoLists is null)
+    {
+        <p class="fs-3 m-3">There was an error while retrieving data.</p>
+    }
+    else if (Model.TodoLists.Count == 0)
+    {
+        <p class="fs-3 m-3">No todo lists.</p>
+    }
+    else
+    {
+        <div class="d-grid m-3 gap-3">
+            <div class="row">
+
+                @foreach (var item in Model.TodoLists)
+                {
+                    <!-- to-do list cards -->
+                    <div class="col-3 p-3">
+                        <div class="card">
+
+                            <div class="card-body">
+                                <h3 class="card-title">@item.Title</h3>
+                                <span class="card-subtitle">@item.Description</span>
+                            </div>
+
+                            <div class="card-footer">
+
+                                <button class="btn btn-primary" type="button">
+
+                                    <a class="text-decoration-none text-white"
+                                       asp-controller="TodoList"
+                                       asp-action="GetById"
+                                       asp-route-id="@item.Id">
+                                        Open <i class="fa-solid fa-file-lines"></i>
+                                    </a>
+                                </button>
+
+                                <div class="btn btn-secondary">
+                                    <a class="text-decoration-none text-white"
+                                       asp-controller="TodoList"
+                                       asp-action="Update"
+                                       asp-route-id="@item.Id">
+                                        Edit <i class="fa-solid fa-pen-to-square"></i>
+                                    </a>
+                                </div>
+
+                                <button class="btn btn-danger"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#confirmDeleteModal-@item.Id"
+                                        data-id="@item.Id" data-title="@item.Title">
+                                    Remove <i class="fa-solid fa-trash-can"></i>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal fade" id="confirmDeleteModal-@item.Id" tabindex="-1" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Confirm deletion</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <p>Are you sure you want to remove <strong>"@item.Title"</strong>?</p>
+                                </div>
+                                <div class="modal-footer">
+                                    <form method="post" asp-action="Delete" asp-controller="TodoList" asp-route-id="@item.Id">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                        <button type="submit" class="btn btn-danger">Remove</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+    <div page-model="@Model.PagingInfo" page-action="Index" page-classes-enabled="true"
+         page-class="btn" page-class-normal="btn-outline-dark"
+         page-class-selected="btn-primary" class="btn-group pull-right ms-3 p-1"></div>
+
+</main>

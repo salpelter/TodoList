@@ -1,4 +1,8 @@
-@model TodoListViewModel
+@model TodoListCreateDto
+
+@{
+    ViewData["PageTitle"] = "Create a new todo list - TodoListApp";
+}
 
 <main role="main" class="container-fluid">
     <h1 class="display-3 m-3 text-start">Create a new todo list</h1>
@@ -7,7 +11,6 @@
         <div class="col-4 ms-3">
             <form asp-action="Create" asp-controller="TodoList" method="post">
 
-                <!-- TODO: is this necessary in my case? -->
                 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
                 <div class="form-floating mb-3">
@@ -19,8 +22,9 @@
                     <input id="description" asp-for=@Model.Description class="form-control" placeholder="Description" />
                     <label for="description" asp-for=@Model.Description>Description</label>
                 </div>
-                <div>
-                    <button type="submit" class="btn btn-primary">Create</button>
+                <div class="d-flex gap-1">
+                    <a class="btn btn-secondary flex-grow-1" asp-controller="TodoList" asp-action="Index">Cancel</a>
+                    <button type="submit" class="btn btn-primary flex-grow-1">Create</button>
                 </div>
             </form>
         </div>

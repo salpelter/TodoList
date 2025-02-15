@@ -13,6 +13,7 @@ builder.Services.AddDbContext<UserDbContext>(options =>
 // 2: IdentityRole is the default class used to represent roles such as "admin," "user," or "manager" within the application
 builder.Services.AddIdentity<UserEntity, IdentityRole>()
     .AddEntityFrameworkStores<UserDbContext>(); // configures ASP.NET Identity to use EF to store identity data (like users, roles, and claims)
+
 builder.Services.AddControllersWithViews();
 
 builder.Services.AddHttpClient<ITodoListApiService, TodoListApiService>();
@@ -21,7 +22,7 @@ var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())
 {
-    // TODO: add an exception page
+    // TODO: add an exceptions page
     _ = app.UseExceptionHandler("/Home/Error");
     // The default HSTS value is 30 days.
     _ = app.UseHsts();
@@ -34,7 +35,6 @@ app.UseRouting();
 
 app.UseAuthorization();
 
-// redirect from / to /welcome
 // TODO: how does this work?
 app.UseEndpoints(endpoints =>
 {

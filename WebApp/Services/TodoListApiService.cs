@@ -10,6 +10,8 @@ public class TodoListApiService : ITodoListApiService
 
     private readonly string baseUrl;
 
+    private readonly int itemsPerPage = 8;
+
     private readonly JsonSerializerOptions jsonSerializerOptions = new JsonSerializerOptions()
     {
         PropertyNameCaseInsensitive = true,
@@ -21,71 +23,145 @@ public class TodoListApiService : ITodoListApiService
         this.baseUrl = "https://localhost:7118/api/todo-list";
     }
 
-    public async Task<ICollection<TodoListViewModel>?> GetAllTodoListsAsync()
+    public async Task<TodoListsViewModel> GetAllTodoListsAsync(int page = 1)
     {
         var uri = new Uri(this.baseUrl);
         var response = await this.httpClient.GetAsync(uri);
 
-        if (response.IsSuccessStatusCode)
+        if (!response.IsSuccessStatusCode)
         {
-            var content = await response.Content.ReadAsStringAsync();
-            var todoLists = JsonSerializer.Deserialize<ICollection<TodoListGetDto>>(content, this.jsonSerializerOptions);
-
-            if (todoLists is null)
-            {
-                return new List<TodoListViewModel>();
-            }
-
-            var todoListsViewModel = todoLists.Select(tl => TodoListViewModel.ToViewModel(tl));
-
-            return todoListsViewModel.ToList();
+            throw new HttpRequestException($"Failed to fetch data. Status code: {response.StatusCode}");
         }
 
-        throw new HttpRequestException($"Failed to fetch data. Status code: {response.StatusCode}");
+        var responseContent = await response.Content.ReadAsStringAsync();
+
+        if (string.IsNullOrEmpty(responseContent))
+        {
+            throw new InvalidOperationException("Received an empty/null response from the server.");
+        }
+
+        var responseGetDto = JsonSerializer.Deserialize<ICollection<TodoListGetDto>>(responseContent, this.jsonSerializerOptions);
+
+        if (responseGetDto is null)
+        {
+            return new TodoListsViewModel();
+        }
+
+        var todoListsViewModel = new TodoListsViewModel
+        {
+            TodoLists = responseGetDto
+                .Skip((page - 1) * this.itemsPerPage)
+                .Take(this.itemsPerPage)
+                .ToList(),
+
+            PagingInfo = new PagingInfo
+            {
+                TotalItems = responseGetDto.Count,
+                CurrentPage = page,
+                ItemsPerPage = this.itemsPerPage,
+            },
+        };
+
+        return todoListsViewModel;
     }
 
-    public Task<TodoListViewModel?> GetTodoListByIdAsync(int id)
+    public async Task<TodoListGetDto> GetTodoListByIdAsync(int id)
     {
-        throw new NotImplementedException();
+        var uri = new Uri($"{this.baseUrl}/{id}");
+        var response = await this.httpClient.GetAsync(uri);
+
+        if (!response.IsSuccessStatusCode)
+        {
+            throw new HttpRequestException($"Failed to update data. Status code: {response.StatusCode}");
+        }
+
+        var responseContent = await response.Content.ReadAsStringAsync();
+
+        if (string.IsNullOrEmpty(responseContent))
+        {
+            throw new InvalidOperationException("Received an empty/null response from the server.");
+        }
+
+        var responseGetDto = JsonSerializer.Deserialize<TodoListGetDto>(responseContent, this.jsonSerializerOptions);
+
+        if (responseGetDto is null)
+        {
+            throw new HttpRequestException($"Failed to fetch data. Status code: {response.StatusCode}");
+        }
+
+        return responseGetDto;
     }
 
-    public async Task<TodoListViewModel> AddTodoListAsync(TodoListCreateDto todoListDto)
+    public async Task<TodoListCreateDto> AddTodoListAsync(TodoListCreateDto createDto)
     {
         var uri = new Uri(this.baseUrl);
 
         /* variant 1
 
-        var json = JsonSerializer.Serialize(todoListDto);
+        var json = JsonSerializer.Serialize(createDto);
         using var content = new StringContent(json, Encoding.UTF8, "application/json"); // StringContent is a drived class of HttpContent
 
         var response = await httpClient.PostAsync(uri, content);*/
 
         // variant 2
 
-        using JsonContent content = JsonContent.Create(todoListDto);
+        using JsonContent content = JsonContent.Create(createDto);
         var response = await this.httpClient.PostAsync(uri, content);
 
-        // even better
-        // var response = await this.httpClient.PostAsJsonAsync(uri, todoListDto);
+        // variant 3 - even better (?)
+        // var response = await this.httpClient.PostAsJsonAsync(uri, createDto);
 
-        if (response.IsSuccessStatusCode)
+        if (!response.IsSuccessStatusCode)
         {
-            var responseContent = await response.Content.ReadAsStringAsync();
-            var todoListViewModel = JsonSerializer.Deserialize<TodoListViewModel>(responseContent, this.jsonSerializerOptions);
-
-            return todoListViewModel ?? new TodoListViewModel();
+            throw new HttpRequestException($"Failed to add data. Status code: {response.StatusCode}");
         }
 
-        throw new HttpRequestException($"Failed to add data. Status code: {response.StatusCode}");
+        var responseContent = await response.Content.ReadAsStringAsync();
+
+        if (string.IsNullOrEmpty(responseContent))
+        {
+            throw new InvalidOperationException("Received an empty/null response from the server.");
+        }
+
+        var responseCreateDto = JsonSerializer.Deserialize<TodoListCreateDto>(responseContent, this.jsonSerializerOptions)
+            ?? throw new InvalidOperationException("Failed to deserialize the response content.");
+
+        return responseCreateDto;
     }
 
-    public async Task<TodoListViewModel?> UpdateTodoListAsync(int id, TodoListUpdateDto todoListDto)
+    public async Task<TodoListUpdateDto> UpdateTodoListAsync(int id, TodoListUpdateDto updateDto)
     {
-        throw new NotImplementedException();
+        var uri = new Uri($"{this.baseUrl}/{id}");
+        var response = await this.httpClient.PutAsJsonAsync(uri, updateDto);
+
+        if (!response.IsSuccessStatusCode)
+        {
+            throw new HttpRequestException($"Failed to update data. Status code: {response.StatusCode}");
+        }
+
+        var responseContent = await response.Content.ReadAsStringAsync();
+
+        if (string.IsNullOrEmpty(responseContent))
+        {
+            throw new InvalidOperationException("Received an empty/null response from the server.");
+        }
+
+        var responseUpdateDto = JsonSerializer.Deserialize<TodoListUpdateDto>(responseContent, this.jsonSerializerOptions)
+            ?? throw new InvalidOperationException("Failed to deserialize the response content.");
+
+        return responseUpdateDto;
     }
 
     public async Task<bool> DeleteTodoListAsync(int id)
     {
-        throw new NotImplementedException();
+        var uri = new Uri($"{this.baseUrl}/{id}");
+        var response = await this.httpClient.DeleteAsync(uri);
+
+        if (!response.IsSuccessStatusCode)
+        {
+            throw new HttpRequestException($"Failed to update data. Status code: {response.StatusCode}");
+        }
+
+        return true;
     }
 }
