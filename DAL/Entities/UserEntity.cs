@@ -1,11 +1,13 @@
-using DAL.Entities.TodoItem;
+using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Identity;
 
 namespace DAL.Entities;
 
 public class UserEntity : IdentityUser
 {
-    public string? FullName { get; set; }
+    [Required]
+    public string? FirstName { get; set; }
 
-    public ICollection<CommentEntity>? Comments { get; }
+    [Required]
+    public string? LastName { get; set; }
 }

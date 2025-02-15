@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using DAL.DataModels;
-using DAL.Entities.TodoItem;
+using DAL.Entities.Task;
 
 namespace DAL.Entities;
 
@@ -13,10 +13,8 @@ public class TodoListEntity
 
     public string? Description { get; set; }
 
-    // TODO: most likely gonna have to add a userid as well here
-
     // navigation property
-    public ICollection<TodoItemEntity>? Tasks { get; }
+    public ICollection<TaskEntity>? Tasks { get; }
 
     public static TodoListEntity ToEntity(TodoListServiceModel serviceModel)
     {

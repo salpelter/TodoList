@@ -1,4 +1,4 @@
-namespace DAL.Entities.TodoItem;
+namespace DAL.Entities.Task;
 
 public enum TaskStatus
 {

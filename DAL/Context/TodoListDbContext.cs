@@ -1,5 +1,5 @@
 using DAL.Entities;
-using DAL.Entities.TodoItem;
+using DAL.Entities.Task;
 using Microsoft.EntityFrameworkCore;
 
 namespace DAL.Context;
@@ -13,7 +13,7 @@ public class TodoListDbContext : DbContext
 
     public DbSet<TodoListEntity> TodoLists => this.Set<TodoListEntity>();
 
-    public DbSet<TodoItemEntity> TodoItems => this.Set<TodoItemEntity>();
+    public DbSet<TaskEntity> Tasks => this.Set<TaskEntity>();
 
     public DbSet<TagEntity> Tags => this.Set<TagEntity>();
 

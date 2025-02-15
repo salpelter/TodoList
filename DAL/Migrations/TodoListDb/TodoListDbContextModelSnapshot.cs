@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
 
-namespace Models.Migrations
+namespace DAL.Migrations.TodoListDb
 {
     [DbContext(typeof(TodoListDbContext))]
     partial class TodoListDbContextModelSnapshot : ModelSnapshot
@@ -22,7 +22,7 @@ namespace Models.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder, 1L, 1);
 
-            modelBuilder.Entity("DAL.Entities.TodoItem.CommentEntity", b =>
+            modelBuilder.Entity("DAL.Entities.Task.CommentEntity", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -34,23 +34,17 @@ namespace Models.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("TodoItemId")
+                    b.Property<int>("TaskId")
                         .HasColumnType("int");
-
-                    b.Property<string>("UserId")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("TodoItemId");
-
-                    b.HasIndex("UserId");
+                    b.HasIndex("TaskId");
 
                     b.ToTable("Comments");
                 });
 
-            modelBuilder.Entity("DAL.Entities.TodoItem.TagEntity", b =>
+            modelBuilder.Entity("DAL.Entities.Task.TagEntity", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -67,7 +61,7 @@ namespace Models.Migrations
                     b.ToTable("Tags");
                 });
 
-            modelBuilder.Entity("DAL.Entities.TodoItem.TodoItemEntity", b =>
+            modelBuilder.Entity("DAL.Entities.Task.TaskEntity", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -87,9 +81,6 @@ namespace Models.Migrations
                     b.Property<int>("Status")
                         .HasColumnType("int");
 
-                    b.Property<int>("TagId")
-                        .HasColumnType("int");
-
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -101,7 +92,7 @@ namespace Models.Migrations
 
                     b.HasIndex("TodoListId");
 
-                    b.ToTable("TodoItems");
+                    b.ToTable("Tasks");
                 });
 
             modelBuilder.Entity("DAL.Entities.TodoListEntity", b =>
@@ -124,96 +115,33 @@ namespace Models.Migrations
                     b.ToTable("TodoLists");
                 });
 
-            modelBuilder.Entity("DAL.Entities.UserEntity", b =>
+            modelBuilder.Entity("TagEntityTaskEntity", b =>
                 {
-                    b.Property<string>("Id")
-                        .HasColumnType("nvarchar(450)");
-
-                    b.Property<int>("AccessFailedCount")
-                        .HasColumnType("int");
-
-                    b.Property<string>("ConcurrencyStamp")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Email")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool>("EmailConfirmed")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("FullName")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool>("LockoutEnabled")
-                        .HasColumnType("bit");
-
-                    b.Property<DateTimeOffset?>("LockoutEnd")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<string>("NormalizedEmail")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("NormalizedUserName")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("PasswordHash")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("PhoneNumber")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool>("PhoneNumberConfirmed")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("SecurityStamp")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool>("TwoFactorEnabled")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("UserName")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("UserEntity");
-                });
-
-            modelBuilder.Entity("TagEntityTodoItemEntity", b =>
-                {
-                    b.Property<int>("TagId")
+                    b.Property<int>("TagsId")
                         .HasColumnType("int");
 
                     b.Property<int>("TasksId")
                         .HasColumnType("int");
 
-                    b.HasKey("TagId", "TasksId");
+                    b.HasKey("TagsId", "TasksId");
 
                     b.HasIndex("TasksId");
 
-                    b.ToTable("TagEntityTodoItemEntity");
+                    b.ToTable("TagEntityTaskEntity");
                 });
 
-            modelBuilder.Entity("DAL.Entities.TodoItem.CommentEntity", b =>
+            modelBuilder.Entity("DAL.Entities.Task.CommentEntity", b =>
                 {
-                    b.HasOne("DAL.Entities.TodoItem.TodoItemEntity", "TodoItem")
+                    b.HasOne("DAL.Entities.Task.TaskEntity", "Task")
                         .WithMany("Comments")
-                        .HasForeignKey("TodoItemId")
+                        .HasForeignKey("TaskId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("DAL.Entities.UserEntity", "User")
-                        .WithMany("Comments")
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("TodoItem");
-
-                    b.Navigation("User");
+                    b.Navigation("Task");
                 });
 
-            modelBuilder.Entity("DAL.Entities.TodoItem.TodoItemEntity", b =>
+            modelBuilder.Entity("DAL.Entities.Task.TaskEntity", b =>
                 {
                     b.HasOne("DAL.Entities.TodoListEntity", "TodoList")
                         .WithMany("Tasks")
@@ -224,22 +152,22 @@ namespace Models.Migrations
                     b.Navigation("TodoList");
                 });
 
-            modelBuilder.Entity("TagEntityTodoItemEntity", b =>
+            modelBuilder.Entity("TagEntityTaskEntity", b =>
                 {
-                    b.HasOne("DAL.Entities.TodoItem.TagEntity", null)
+                    b.HasOne("DAL.Entities.Task.TagEntity", null)
                         .WithMany()
-                        .HasForeignKey("TagId")
+                        .HasForeignKey("TagsId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("DAL.Entities.TodoItem.TodoItemEntity", null)
+                    b.HasOne("DAL.Entities.Task.TaskEntity", null)
                         .WithMany()
                         .HasForeignKey("TasksId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("DAL.Entities.TodoItem.TodoItemEntity", b =>
+            modelBuilder.Entity("DAL.Entities.Task.TaskEntity", b =>
                 {
                     b.Navigation("Comments");
                 });
@@ -247,11 +175,6 @@ namespace Models.Migrations
             modelBuilder.Entity("DAL.Entities.TodoListEntity", b =>
                 {
                     b.Navigation("Tasks");
-                });
-
-            modelBuilder.Entity("DAL.Entities.UserEntity", b =>
-                {
-                    b.Navigation("Comments");
                 });
 #pragma warning restore 612, 618
         }

@@ -1,9 +1,9 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace DAL.Entities.TodoItem;
+namespace DAL.Entities.Task;
 
-public class TodoItemEntity
+public class TaskEntity
 {
     public int Id { get; set; }
 
@@ -25,13 +25,10 @@ public class TodoItemEntity
     [ForeignKey("TodoList")] // refers to the navigation property name below
     public int TodoListId { get; set; }
 
-    [ForeignKey("Tag")]
-    public int TagId { get; set; }
-
     // navigation properties
     public TodoListEntity? TodoList { get; set; }
 
-    public ICollection<TagEntity>? Tag { get; }
+    public ICollection<TagEntity>? Tags { get; private set; } = new List<TagEntity>();
 
-    public ICollection<CommentEntity>? Comments { get; }
+    public ICollection<CommentEntity>? Comments { get; private set; } = new List<CommentEntity>();
 }

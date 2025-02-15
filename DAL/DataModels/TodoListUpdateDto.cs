@@ -22,4 +22,16 @@ public class TodoListUpdateDto
             Description = serviceModel.Description,
         };
     }
+
+    public static TodoListUpdateDto ToUpdateDto(TodoListGetDto getDto)
+    {
+        ArgumentNullException.ThrowIfNull(getDto);
+
+        return new TodoListUpdateDto
+        {
+            Id = getDto.Id,
+            Title = getDto.Title,
+            Description = getDto.Description,
+        };
+    }
 }

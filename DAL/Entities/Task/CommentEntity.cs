@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace DAL.Entities.TodoItem;
+namespace DAL.Entities.Task;
 
 public class CommentEntity
 {
@@ -11,14 +11,8 @@ public class CommentEntity
     public string? Comment { get; set; }
 
     [Required]
-    [ForeignKey("User")]
-    public string? UserId { get; set; }
+    [ForeignKey("Task")]
+    public int TaskId { get; set; }
 
-    [Required]
-    [ForeignKey("TodoItem")]
-    public int TodoItemId { get; set; }
-
-    public UserEntity? User { get; set; }
-
-    public TodoItemEntity? TodoItem { get; set; }
+    public TaskEntity? Task { get; set; }
 }

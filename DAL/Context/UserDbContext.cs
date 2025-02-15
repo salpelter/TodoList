@@ -4,12 +4,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DAL.Context;
 
-public class UserDbContext : IdentityDbContext
+public class UserDbContext : IdentityDbContext<UserEntity>
 {
     public UserDbContext(DbContextOptions<UserDbContext> options)
         : base(options)
     {
     }
-
-    public DbSet<UserEntity> RegisteredUsers => this.Set<UserEntity>();
 }

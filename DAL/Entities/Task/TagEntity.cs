@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace DAL.Entities.TodoItem;
+namespace DAL.Entities.Task;
 
 public class TagEntity
 {
@@ -10,7 +10,5 @@ public class TagEntity
     public string? Name { get; set; }
 
     // navigation property
-    public ICollection<TodoItemEntity>? Tasks { get; }
-
-    // TODO: probably need a user here as well
+    public ICollection<TaskEntity>? Tasks { get; private set; } = new List<TaskEntity>();
 }

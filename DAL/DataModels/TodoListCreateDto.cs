@@ -22,4 +22,16 @@ public class TodoListCreateDto
             Description = serviceModel.Description,
         };
     }
+
+    public static TodoListCreateDto ToCreateDto(TodoListGetDto getDto)
+    {
+        ArgumentNullException.ThrowIfNull(getDto);
+
+        return new TodoListCreateDto
+        {
+            Id = getDto.Id,
+            Title = getDto.Title,
+            Description = getDto.Description,
+        };
+    }
 }
