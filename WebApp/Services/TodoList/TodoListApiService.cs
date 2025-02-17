@@ -20,7 +20,7 @@ public class TodoListApiService : ITodoListApiService
     public TodoListApiService(HttpClient httpClient)
     {
         this.httpClient = httpClient;
-        this.baseUrl = "https://localhost:7118/api/todo-list";
+        this.baseUrl = "https://localhost:7118/api/todo-lists";
     }
 
     public async Task<TodoListsViewModel> GetAllTodoListsAsync(int page = 1)

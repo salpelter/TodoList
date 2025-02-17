@@ -5,9 +5,8 @@ using WebApi.Services.TodoList;
 
 namespace WebApi.Controllers;
 
-// TODO: exception handling
 [ApiController]
-[Route("api/todo-list")]
+[Route("api/todo-lists")]
 public class TodoListController : ControllerBase
 {
     private readonly ITodoListService todoListService;
