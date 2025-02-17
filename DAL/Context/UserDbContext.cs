@@ -1,4 +1,4 @@
-using DAL.Entities;
+using DAL.Entities.User;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 

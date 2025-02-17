@@ -1,7 +1,7 @@
-using DAL.DataModels;
+using DAL.DataModels.TodoList.Dtos;
 using WebApp.ViewModels;
 
-namespace WebApp.Services;
+namespace WebApp.Services.TodoList;
 
 public interface ITodoListApiService
 {

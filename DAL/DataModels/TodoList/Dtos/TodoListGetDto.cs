@@ -1,10 +1,8 @@
 using System.ComponentModel.DataAnnotations;
-using DAL.DataModels;
-using DAL.Entities.Task;
 
-namespace DAL.Entities;
+namespace DAL.DataModels.TodoList.Dtos;
 
-public class TodoListEntity
+public class TodoListGetDto
 {
     public int Id { get; set; }
 
@@ -13,14 +11,11 @@ public class TodoListEntity
 
     public string? Description { get; set; }
 
-    // navigation property
-    public ICollection<TaskEntity>? Tasks { get; }
-
-    public static TodoListEntity ToEntity(TodoListServiceModel serviceModel)
+    public static TodoListGetDto ToGetDto(TodoListServiceModel serviceModel)
     {
         ArgumentNullException.ThrowIfNull(serviceModel);
 
-        return new TodoListEntity
+        return new TodoListGetDto
         {
             Id = serviceModel.Id,
             Title = serviceModel.Title,

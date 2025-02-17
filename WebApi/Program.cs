@@ -1,15 +1,20 @@
 using DAL.Context;
 using Microsoft.EntityFrameworkCore;
-using WebApi.Repositories;
-using WebApi.Services;
+using WebApi.Repositories.Task;
+using WebApi.Repositories.TodoList;
+using WebApi.Services.Task;
+using WebApi.Services.TodoList;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<TodoListDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("TodoListDB") ?? throw new InvalidOperationException("Connection string not found.")));
 
-builder.Services.AddScoped<ITodoListDbRepository, TodoListDbRepository>();
-builder.Services.AddScoped<ITodoListDbService, TodoListDbService>();
+builder.Services.AddScoped<ITodoListRepository, TodoListRepository>();
+builder.Services.AddScoped<ITodoListService, TodoListService>();
+
+builder.Services.AddScoped<ITaskRepository, TaskRepository>();
+builder.Services.AddScoped<ITaskService, TaskService>();
 
 builder.Services.AddControllers();
 

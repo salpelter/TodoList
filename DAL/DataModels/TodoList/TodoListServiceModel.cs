@@ -1,7 +1,9 @@
 using System.ComponentModel.DataAnnotations;
-using DAL.Entities;
+using DAL.DataModels.Task;
+using DAL.DataModels.TodoList.Dtos;
+using DAL.Entities.TodoList;
 
-namespace DAL.DataModels;
+namespace DAL.DataModels.TodoList;
 
 public class TodoListServiceModel
 {
@@ -12,7 +14,10 @@ public class TodoListServiceModel
 
     public string? Description { get; set; }
 
-    public static TodoListServiceModel ToServiceModel(TodoListEntity entity)
+    public ICollection<TaskServiceModel>? Tasks { get; private set; }
+        = new List<TaskServiceModel>();
+
+    public static TodoListServiceModel ToServiceModel(TodoListEntity entity, bool includeTasks = true)
     {
         ArgumentNullException.ThrowIfNull(entity);
 
@@ -21,6 +26,8 @@ public class TodoListServiceModel
             Id = entity.Id,
             Title = entity.Title,
             Description = entity.Description,
+
+            Tasks = includeTasks ? entity.Tasks?.Select(t => TaskServiceModel.ToServiceModel(t, false)).ToList() : null,
         };
     }
 

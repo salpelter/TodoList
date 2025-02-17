@@ -1,8 +1,10 @@
 using System.ComponentModel.DataAnnotations;
+using DAL.DataModels.TodoList;
+using DAL.Entities.Task;
 
-namespace DAL.DataModels;
+namespace DAL.Entities.TodoList;
 
-public class TodoListGetDto
+public class TodoListEntity
 {
     public int Id { get; set; }
 
@@ -11,15 +13,20 @@ public class TodoListGetDto
 
     public string? Description { get; set; }
 
-    public static TodoListGetDto ToGetDto(TodoListServiceModel serviceModel)
+    // navigation property
+    public ICollection<TaskEntity>? Tasks { get; private set; }
+        = new List<TaskEntity>();
+
+    public static TodoListEntity ToEntity(TodoListServiceModel serviceModel)
     {
         ArgumentNullException.ThrowIfNull(serviceModel);
 
-        return new TodoListGetDto
+        return new TodoListEntity
         {
             Id = serviceModel.Id,
             Title = serviceModel.Title,
             Description = serviceModel.Description,
+            // note: tasks collection will be managed by ef core
         };
     }
 }

@@ -1,8 +1,8 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace DAL.DataModels;
+namespace DAL.DataModels.TodoList.Dtos;
 
-public class TodoListUpdateDto
+public class TodoListCreateDto
 {
     public int Id { get; set; }
 
@@ -11,11 +11,11 @@ public class TodoListUpdateDto
 
     public string? Description { get; set; }
 
-    public static TodoListUpdateDto ToUpdateDto(TodoListServiceModel serviceModel)
+    public static TodoListCreateDto ToCreateDto(TodoListServiceModel serviceModel)
     {
         ArgumentNullException.ThrowIfNull(serviceModel);
 
-        return new TodoListUpdateDto
+        return new TodoListCreateDto
         {
             Id = serviceModel.Id,
             Title = serviceModel.Title,
@@ -23,11 +23,11 @@ public class TodoListUpdateDto
         };
     }
 
-    public static TodoListUpdateDto ToUpdateDto(TodoListGetDto getDto)
+    public static TodoListCreateDto ToCreateDto(TodoListGetDto getDto)
     {
         ArgumentNullException.ThrowIfNull(getDto);
 
-        return new TodoListUpdateDto
+        return new TodoListCreateDto
         {
             Id = getDto.Id,
             Title = getDto.Title,

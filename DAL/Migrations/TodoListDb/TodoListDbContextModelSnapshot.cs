@@ -41,7 +41,7 @@ namespace DAL.Migrations.TodoListDb
 
                     b.HasIndex("TaskId");
 
-                    b.ToTable("Comments");
+                    b.ToTable("Comments", (string)null);
                 });
 
             modelBuilder.Entity("DAL.Entities.Task.TagEntity", b =>
@@ -58,7 +58,7 @@ namespace DAL.Migrations.TodoListDb
 
                     b.HasKey("Id");
 
-                    b.ToTable("Tags");
+                    b.ToTable("Tags", (string)null);
                 });
 
             modelBuilder.Entity("DAL.Entities.Task.TaskEntity", b =>
@@ -92,7 +92,7 @@ namespace DAL.Migrations.TodoListDb
 
                     b.HasIndex("TodoListId");
 
-                    b.ToTable("Tasks");
+                    b.ToTable("Tasks", (string)null);
                 });
 
             modelBuilder.Entity("DAL.Entities.TodoListEntity", b =>
@@ -112,7 +112,7 @@ namespace DAL.Migrations.TodoListDb
 
                     b.HasKey("Id");
 
-                    b.ToTable("TodoLists");
+                    b.ToTable("TodoLists", (string)null);
                 });
 
             modelBuilder.Entity("TagEntityTaskEntity", b =>
@@ -127,7 +127,7 @@ namespace DAL.Migrations.TodoListDb
 
                     b.HasIndex("TasksId");
 
-                    b.ToTable("TagEntityTaskEntity");
+                    b.ToTable("TagEntityTaskEntity", (string)null);
                 });
 
             modelBuilder.Entity("DAL.Entities.Task.CommentEntity", b =>

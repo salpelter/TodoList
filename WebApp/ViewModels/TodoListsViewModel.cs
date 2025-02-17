@@ -1,4 +1,4 @@
-using DAL.DataModels;
+using DAL.DataModels.TodoList.Dtos;
 
 namespace WebApp.ViewModels;
 

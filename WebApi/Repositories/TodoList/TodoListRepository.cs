@@ -1,20 +1,20 @@
 using DAL.Context;
-using DAL.Entities;
+using DAL.Entities.TodoList;
 using Microsoft.EntityFrameworkCore;
 
-namespace WebApi.Repositories;
+namespace WebApi.Repositories.TodoList;
 
 // no logic or validation here, just interaction with the db
-public class TodoListDbRepository : ITodoListDbRepository
+public class TodoListRepository : ITodoListRepository
 {
     private readonly TodoListDbContext dbContext;
 
-    public TodoListDbRepository(TodoListDbContext dbContext)
+    public TodoListRepository(TodoListDbContext dbContext)
     {
         this.dbContext = dbContext;
     }
 
-    public async Task<ICollection<TodoListEntity>> GetAllAsync()
+    public async Task<ICollection<TodoListEntity>> GetAllTodoListsAsync()
     {
         // The most common and appropriate use case for AsNoTracking() is
         // when you're retrieving data for display or read-only purposes.
@@ -22,13 +22,13 @@ public class TodoListDbRepository : ITodoListDbRepository
         // back to the database, tracking them is unnecessary overhead.
         var todoLists = await this.dbContext.TodoLists
             .AsNoTracking()
-            .Include(x => x.Tasks)
+            .Include(tl => tl.Tasks)
             .ToListAsync();
 
         return todoLists; // retuns an empty collection if there are no entries in the TodoListsDB
     }
 
-    public async Task<TodoListEntity?> GetByIdAsync(int id)
+    public async Task<TodoListEntity?> GetTodoListByIdAsync(int id)
     {
         var todoList = await this.dbContext.TodoLists
             .AsNoTracking()
@@ -38,38 +38,36 @@ public class TodoListDbRepository : ITodoListDbRepository
         return todoList;
     }
 
-    public async Task<TodoListEntity> AddAsync(TodoListEntity todoListDto)
+    public async Task<TodoListEntity> AddTodoListAsync(TodoListEntity todoListEntity)
     {
-        _ = await this.dbContext.TodoLists.AddAsync(todoListDto);
+        _ = await this.dbContext.TodoLists.AddAsync(todoListEntity);
         _ = await this.dbContext.SaveChangesAsync();
 
-        return todoListDto;
+        return todoListEntity;
     }
 
-    public async Task<TodoListEntity?> UpdateAsync(int id, TodoListEntity todoListDto)
+    public async Task<TodoListEntity?> UpdateTodoListAsync(int id, TodoListEntity todoListEntity)
     {
-        ArgumentNullException.ThrowIfNull(todoListDto);
-
         // Could use this instead:
         // var entity = await this.dbContext.TodoLists
         //    .Where(tl => tl.Id == id)
         //    .FirstOrDefaultAsync();
         var todoListToUpdate = await this.dbContext.TodoLists.FindAsync(id);
 
-        if (todoListToUpdate is null)
+        if (todoListToUpdate is null || todoListEntity is null)
         {
             return null;
         }
 
-        todoListToUpdate.Title = todoListDto.Title;
-        todoListToUpdate.Description = todoListDto.Description;
+        todoListToUpdate.Title = todoListEntity.Title;
+        todoListToUpdate.Description = todoListEntity.Description;
 
         _ = await this.dbContext.SaveChangesAsync();
 
         return todoListToUpdate; // return updated to-do list
     }
 
-    public async Task<bool> DeleteAsync(int id)
+    public async Task<bool> DeleteTodoListAsync(int id)
     {
         var todoListToDelete = await this.dbContext.TodoLists.FindAsync(id);
 

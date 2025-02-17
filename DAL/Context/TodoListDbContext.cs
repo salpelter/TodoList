@@ -1,5 +1,5 @@
-using DAL.Entities;
 using DAL.Entities.Task;
+using DAL.Entities.TodoList;
 using Microsoft.EntityFrameworkCore;
 
 namespace DAL.Context;

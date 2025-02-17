@@ -1,8 +1,8 @@
 using DAL.Context;
-using DAL.Entities;
+using DAL.Entities.User;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using WebApp.Services;
+using WebApp.Services.TodoList;
 
 var builder = WebApplication.CreateBuilder(args);
 

@@ -1,6 +1,7 @@
-using DAL.DataModels;
+using DAL.DataModels.TodoList;
+using DAL.DataModels.TodoList.Dtos;
 using Microsoft.AspNetCore.Mvc;
-using WebApi.Services;
+using WebApi.Services.TodoList;
 
 namespace WebApi.Controllers;
 
@@ -9,17 +10,17 @@ namespace WebApi.Controllers;
 [Route("api/todo-list")]
 public class TodoListController : ControllerBase
 {
-    private readonly ITodoListDbService dbService;
+    private readonly ITodoListService todoListService;
 
-    public TodoListController(ITodoListDbService dbService)
+    public TodoListController(ITodoListService todoListService)
     {
-        this.dbService = dbService; // constructor injection
+        this.todoListService = todoListService; // constructor injection
     }
 
     [HttpGet]
     public async Task<ActionResult<ICollection<TodoListGetDto>>> GetAll()
     {
-        var todoLists = await this.dbService.GetAllTodoListsAsync();
+        var todoLists = await this.todoListService.GetAllTodoListsAsync();
 
         return this.Ok(todoLists.Select(tl => TodoListGetDto.ToGetDto(tl)));
     }
@@ -32,7 +33,12 @@ public class TodoListController : ControllerBase
     [HttpGet("{id}")]
     public async Task<ActionResult<TodoListGetDto>> GetTodoListById(int id)
     {
-        var todoList = await this.dbService.GetTodoListByIdAsync(id);
+        if (id < 0)
+        {
+            throw new ArgumentNullException(nameof(id), "id can't be less than 0.");
+        }
+
+        var todoList = await this.todoListService.GetTodoListByIdAsync(id);
 
         if (todoList is null)
         {
@@ -50,7 +56,7 @@ public class TodoListController : ControllerBase
             return this.BadRequest();
         }
 
-        var newTodoList = await this.dbService.AddTodoListAsync(TodoListServiceModel.ToServiceModel(todoListDto));
+        var newTodoList = await this.todoListService.AddTodoListAsync(TodoListServiceModel.ToServiceModel(todoListDto));
 
         return this.CreatedAtAction(nameof(this.GetTodoListById), new { id = newTodoList.Id }, TodoListCreateDto.ToCreateDto(newTodoList));
     }
@@ -58,12 +64,17 @@ public class TodoListController : ControllerBase
     [HttpPut("{id}")]
     public async Task<ActionResult<TodoListUpdateDto>> UpdateTodoList(int id, [FromBody] TodoListUpdateDto todoListDto)
     {
+        if (id < 0)
+        {
+            throw new ArgumentNullException(nameof(id), "id can't be less than 0.");
+        }
+
         if (!this.ModelState.IsValid)
         {
             return this.BadRequest();
         }
 
-        var todoListToUpdate = await this.dbService.UpdateTodoListAsync(id, TodoListServiceModel.ToServiceModel(todoListDto));
+        var todoListToUpdate = await this.todoListService.UpdateTodoListAsync(id, TodoListServiceModel.ToServiceModel(todoListDto));
 
         if (todoListToUpdate is null)
         {
@@ -76,7 +87,12 @@ public class TodoListController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteTodoList(int id)
     {
-        var isDeleted = await this.dbService.DeleteTodoListAsync(id);
+        if (id < 0)
+        {
+            throw new ArgumentNullException(nameof(id), "id can't be less than 0.");
+        }
+
+        var isDeleted = await this.todoListService.DeleteTodoListAsync(id);
 
         if (!isDeleted)
         {

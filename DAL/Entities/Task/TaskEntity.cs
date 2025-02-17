@@ -1,7 +1,17 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using DAL.DataModels.Task;
+using DAL.DataModels.TodoList;
+using DAL.Entities.TodoList;
 
 namespace DAL.Entities.Task;
+
+public enum TaskStatus
+{
+    NotStarted,
+    InProgress,
+    Completed,
+}
 
 public class TaskEntity
 {
@@ -28,7 +38,34 @@ public class TaskEntity
     // navigation properties
     public TodoListEntity? TodoList { get; set; }
 
-    public ICollection<TagEntity>? Tags { get; private set; } = new List<TagEntity>();
+    public ICollection<TagEntity>? Tags { get; private set; }
+        = new List<TagEntity>();
 
-    public ICollection<CommentEntity>? Comments { get; private set; } = new List<CommentEntity>();
+    public ICollection<CommentEntity>? Comments { get; private set; }
+        = new List<CommentEntity>();
+
+    public static TaskEntity ToEntity(TaskServiceModel serviceModel)
+    {
+        ArgumentNullException.ThrowIfNull(serviceModel);
+
+        // shouldn't be a problem
+        /*if (serviceModel.TodoList is null)
+        {
+            throw new InvalidOperationException("TodoList can't be null");
+        }*/
+
+        return new TaskEntity
+        {
+            Id = serviceModel.Id,
+            Title = serviceModel.Title,
+            Description = serviceModel.Description,
+            CreatedDate = serviceModel.CreatedDate,
+            DueDate = serviceModel.DueDate,
+            Status = serviceModel.Status,
+            TodoListId = serviceModel.TodoListId,
+            TodoList = serviceModel.TodoList is null ? null : TodoListEntity.ToEntity(serviceModel.TodoList),
+
+            // note: tags and comments collections will be managed by ef core
+        };
+    }
 }

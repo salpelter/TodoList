@@ -1,8 +1,8 @@
 using System.Text.Json;
-using DAL.DataModels;
+using DAL.DataModels.TodoList.Dtos;
 using WebApp.ViewModels;
 
-namespace WebApp.Services;
+namespace WebApp.Services.TodoList;
 
 public class TodoListApiService : ITodoListApiService
 {
@@ -105,7 +105,7 @@ public class TodoListApiService : ITodoListApiService
 
         // variant 2
 
-        using JsonContent content = JsonContent.Create(createDto);
+        using var content = JsonContent.Create(createDto);
         var response = await this.httpClient.PostAsync(uri, content);
 
         // variant 3 - even better (?)

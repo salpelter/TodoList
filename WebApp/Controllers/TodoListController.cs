@@ -1,6 +1,6 @@
-using DAL.DataModels;
+using DAL.DataModels.TodoList.Dtos;
 using Microsoft.AspNetCore.Mvc;
-using WebApp.Services;
+using WebApp.Services.TodoList;
 
 namespace WebApp.Controllers;
 
